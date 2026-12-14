@@ -1,69 +1,67 @@
-import Image from "next/image";
+import { Mail, Lock } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <div className="w-full h-dvh flex justify-center items-center">
+        <div className="w-[90vw] h-[90dvh] overflow-hidden rounded-2xl flex shadow-xl">
+          <div className="h-full w-1/2 flex items-center justify-center">
+            <img
+              src="/assets/img/david_underland-building-4884852.jpg"
+              alt="img_1"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+          <div className="h-full w-1/2 p-6 flex items-start justify-center">
+            <form className="w-full flex flex-col items-center gap-4 px-12">
+              <div className="w-full flex flex-col items-center gap-1">
+                <div className="mb-2 flex items-center justify-center overflow-hidden w-20 h-20">
+                  <img
+                    src="/assets/img/Nexus ERP Growth Emblem-logo.png"
+                    alt="logo"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <h1 className="text-3xl font-bold ">Welcome Back</h1>
+                <p className="font-medium">
+                  Sign in to your ERP account to continue
+                </p>
+              </div>
+              <div className="w-full flex flex-col gap-1">
+                <label htmlFor="email" className=" flex items-center gap-2">
+                  <Mail className="w-4 h-4" /> Email
+                </label>
+                <input
+                  type="text"
+                  placeholder="youremail@email.com"
+                  className="w-full px-4 py-2 rounded-xl outline-none fouc border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
+                />
+              </div>
+              <div className="w-full flex flex-col gap-1">
+                <label htmlFor="password" className=" flex items-center gap-2">
+                  <Lock className="w-4 h-4" />
+                  Password
+                </label>
+                <input
+                  type="text"
+                  name="password"
+                  id="password"
+                  placeholder="********"
+                  className="w-full px-4 py-2 rounded-xl outline-none fouc border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
+                />
+              </div>
+              <div className="flex w-full items-center justify-between">
+                <div className=" inline-flex gap-2">
+                  <input type="checkbox" /> Remember me
+                </div>
+                <a className="text-blue-600 cursor-pointer">Forgot password?</a>
+              </div>
+              <button className="w-full bg-blue-500 cursor-pointer hover:bg-blue-400 duration-300 ease-in-out py-2 rounded-xl text-neutral-50 font-bold">
+                Log in
+              </button>
+            </form>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </>
   );
 }
