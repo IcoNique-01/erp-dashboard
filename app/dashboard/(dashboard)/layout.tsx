@@ -6,6 +6,7 @@ import {
   Package,
   Settings2,
 } from "lucide-react";
+import Link from "next/link";
 
 const sideIcon: Record<string, React.ComponentType<any>> = {
   LayoutDashboard,
@@ -67,8 +68,48 @@ const layout = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <>
-      <div className="flex w-full">
-        <div className="w-[18%]"></div>
+      <div className="flex w-full items-start">
+        <div className="w-[25%]">
+          <div className="w-full flex items-start bg-blue-900 h-dvh p-4 flex-col gap-4">
+            <div className="bg-neutral-100/30 rounded-lg w-full gap-2 flex p-2">
+              <div className="w-12 h-12 flex items-center justify-center">
+                <img
+                  src="/assets/img/Nexus ERP Growth Emblem-logo.png"
+                  alt="logo"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className=" flex flex-col items-start">
+                <span className="font-bold text-neutral-100 uppercase">
+                  Imokhai Nathan
+                </span>
+                <span className="text-sm text-neutral-100">Admin</span>
+              </div>
+            </div>
+            {sideBar.map((list, index) => (
+              <div key={index} className="flex items-start flex-col w-full">
+                <span className=" text-xs font-bold text-neutral-300">
+                  {list.group}
+                </span>
+                <span className="flex flex-col items-start w-full gap-1">
+                  {list.items.map((item, num) => (
+                    <Link
+                      key={num}
+                      href={
+                        item.path.toLowerCase().trim() === "dashboard"
+                          ? "/"
+                          : item.path
+                      }
+                      className="w-full py-2 px-4 rounded-lg cursor-pointer hover:bg-neutral-50/20 text-neutral-50 duration-300 ease-in-out"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
         {children}
       </div>
     </>
