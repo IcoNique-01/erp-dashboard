@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Navbar from "../Navbar";
 
 export const metadata: Metadata = {
-  title: "Iconic ERP Dashboard",
-  description: "This is the ERP dashboard",
+  title: "Dashboard",
+  description: "Overview of sales, inventory, and customer activity.",
 };
 
 export default function page() {
