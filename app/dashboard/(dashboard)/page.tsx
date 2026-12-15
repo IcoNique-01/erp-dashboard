@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <>
-      <div></div>
       <Navbar title="dashboard" />
+      <div></div>
     </>
   );
 }
