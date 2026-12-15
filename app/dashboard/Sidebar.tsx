@@ -58,7 +58,7 @@ const Sidebar = () => {
       group: "User",
       items: [
         {
-          name: "Settings",
+          name: "User Settings",
           icon: "Settings",
           path: "/dashboard/settings",
         },
