@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import Navbar from "../Navbar";
+
+export const metadata: Metadata = {
+  title: "Analytics",
+  description: "Overview of sales, inventory, and customer activity.",
+};
+
+export default function page() {
+  return (
+    <section className="flex flex-col space-y-3 w-full">
+      <div className=" sticky top-0">
+        <Navbar title="analytics & report" />
+      </div>
+    </section>
+  );
+}

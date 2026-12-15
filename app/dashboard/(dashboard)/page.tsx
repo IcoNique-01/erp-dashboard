@@ -10,7 +10,9 @@ export const metadata: Metadata = {
 export default function page() {
   return (
     <section className="flex flex-col space-y-3 w-full">
-      <Navbar title="dashboard" />
+      <div className=" sticky top-0">
+        <Navbar title="dashboard" />
+      </div>
       <MyDashboard />
     </section>
   );
