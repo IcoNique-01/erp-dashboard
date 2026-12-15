@@ -1,0 +1,32 @@
+[
+  {
+    "month": "January",
+    "revenue": 12500,
+    "expenses": 4500
+  },
+  {
+    "month": "February",
+    "revenue": 18000,
+    "expenses": 6200
+  },
+  {
+    "month": "March",
+    "revenue": 15000,
+    "expenses": 5100
+  },
+  {
+    "month": "April",
+    "revenue": 22000,
+    "expenses": 8000
+  },
+  {
+    "month": "May",
+    "revenue": 27500,
+    "expenses": 9500
+  },
+  {
+    "month": "June",
+    "revenue": 32550,
+    "expenses": 11000
+  }
+]

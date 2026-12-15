@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { ShoppingCart, User2, Wallet, Repeat2 } from "lucide-react";
+import AreaChartExample from "./AreaChart";
 
 const sideIcon: Record<string, React.ComponentType<any>> = {
   ShoppingCart,
@@ -124,6 +125,14 @@ const MyDashboard = () => {
             </div>
           );
         })}
+      </div>
+      <div className="w-full flex gap-3">
+        <div className="rounded-2xl bg-white px-5 py-3 w-[60%] flex flex-col gap-3">
+          <h2 className="font-bold">Revenue Chart</h2>
+          <Suspense>
+            <AreaChartExample />
+          </Suspense>
+        </div>
       </div>
     </section>
   );
