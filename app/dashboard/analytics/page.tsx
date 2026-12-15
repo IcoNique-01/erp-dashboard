@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function page() {
   return (
-    <section className="flex flex-col space-y-3 w-full">
+    <section className="flex flex-col space-y-3 w-full pb-2.5">
       <div className=" sticky top-0">
         <Navbar title="analytics & report" />
       </div>
