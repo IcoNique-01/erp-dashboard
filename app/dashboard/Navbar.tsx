@@ -6,7 +6,7 @@ interface NavbarProp {
 }
 
 const Navbar = ({ title }: NavbarProp) => {
-  const [currentTime, setCurrentTime] = useState(new Date());
+  const [currentTime, setCurrentTime] = useState<Date | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const [status, setStatus] = useState(true);
 
@@ -32,7 +32,7 @@ const Navbar = ({ title }: NavbarProp) => {
           </p>
         </div>
         <div className="text-neutral-600 dark:text-white font-bold text-xs ">
-          {isMounted && status ? currentTime.toLocaleTimeString() : "--:--:--"}
+          {isMounted && status ? currentTime?.toLocaleTimeString() : "--:--:--"}
         </div>
       </div>
     </section>
