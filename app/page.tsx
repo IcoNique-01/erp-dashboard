@@ -1,6 +1,29 @@
-import { Mail, Lock } from "lucide-react";
+"use client";
+
+import {
+  Mail,
+  Lock,
+  AlertCircle,
+  ShieldCheck,
+  EyeOff,
+  Eye,
+  ArrowRight,
+} from "lucide-react";
+import { useState } from "react";
+import { ClipLoader } from "react-spinners";
 
 export default function Home() {
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const submitForm = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    setSuccess("");
+    setError("");
+  };
+
   return (
     <>
       <div className="w-full h-dvh flex justify-center items-center">
@@ -26,6 +49,19 @@ export default function Home() {
                   Sign in to your ERP account to continue
                 </p>
               </div>
+              {error && (
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-rose-700 bg-rose-50 border border-rose-200">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  {error}
+                </div>
+              )}
+              {success && (
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-emerald-700 bg-emerald-50 border border-emerald-200">
+                  <ShieldCheck className="w-4 h-4 shrink-0" />
+                  {success}
+                </div>
+              )}
+
               <div className="w-full flex flex-col gap-1">
                 <label htmlFor="email" className=" flex items-center gap-2">
                   <Mail className="w-4 h-4" /> Email
@@ -33,6 +69,8 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="youremail@email.com"
+                  name="email"
+                  id="email"
                   className="w-full px-4 py-2 rounded-xl outline-none border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
                 />
               </div>
@@ -41,13 +79,26 @@ export default function Home() {
                   <Lock className="w-4 h-4" />
                   Password
                 </label>
-                <input
-                  type="text"
-                  name="password"
-                  id="password"
-                  placeholder="********"
-                  className="w-full px-4 py-2 rounded-xl outline-none fouc border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
-                />
+                <div className="w-full relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    name="password"
+                    id="password"
+                    placeholder="********"
+                    className="w-full pl-4 pr-16 py-2 rounded-xl outline-none fouc border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="w-fit h-fit absolute top-1/2 -translate-y-1/2 right-6 cursor-pointer flex items-center justify-center"
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
               </div>
               <div className="flex w-full items-center justify-between">
                 <div className=" inline-flex gap-2">
@@ -55,8 +106,20 @@ export default function Home() {
                 </div>
                 <a className="text-blue-600 cursor-pointer">Forgot password?</a>
               </div>
-              <button className="w-full bg-blue-500 cursor-pointer hover:bg-blue-400 duration-300 ease-in-out py-2 rounded-xl text-neutral-50 font-bold">
-                Log in
+              <button
+                disabled={isLoading}
+                className={`w-full duration-300 ease-in-out py-2 rounded-xl text-neutral-50 font-bold flex items-center gap-2 justify-center ${isLoading ? " cursor-not-allowed bg-neutral-400" : "bg-blue-500 cursor-pointer hover:bg-blue-400"}`}
+              >
+                <span>{isLoading ? "Checking credentials..." : "Log in"}</span>
+                {isLoading ? (
+                  <ClipLoader
+                    color="currentColor"
+                    loading={isLoading}
+                    size={16}
+                  />
+                ) : (
+                  <ArrowRight className="w-4 h-4" />
+                )}
               </button>
             </form>
           </div>
