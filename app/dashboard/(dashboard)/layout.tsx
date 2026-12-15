@@ -4,7 +4,7 @@ import {
   TrendingUp,
   User2,
   Package,
-  Settings2,
+  Settings,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -14,7 +14,7 @@ const sideIcon: Record<string, React.ComponentType<any>> = {
   TrendingUp,
   User2,
   Package,
-  Settings2,
+  Settings,
 };
 
 const layout = ({ children }: { children: React.ReactNode }) => {
@@ -35,7 +35,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
       ],
     },
     {
-      group: "Control",
+      group: "Operations",
       items: [
         {
           name: "Sales",
@@ -44,12 +44,12 @@ const layout = ({ children }: { children: React.ReactNode }) => {
         },
         {
           name: "Inventory",
-          icon: "BarChart3",
+          icon: "Package",
           path: "/dashboard/inventory",
         },
         {
           name: "Customers",
-          icon: "BarChart3",
+          icon: "User2",
           path: "/dashboard/customers",
         },
       ],
@@ -59,7 +59,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
       items: [
         {
           name: "Settings",
-          icon: "Settings2",
+          icon: "Settings",
           path: "/dashboard/settings",
         },
       ],
@@ -92,19 +92,23 @@ const layout = ({ children }: { children: React.ReactNode }) => {
                   {list.group}
                 </span>
                 <span className="flex flex-col items-start w-full gap-1">
-                  {list.items.map((item, num) => (
-                    <Link
-                      key={num}
-                      href={
-                        item.path.toLowerCase().trim() === "dashboard"
-                          ? "/"
-                          : item.path
-                      }
-                      className="w-full py-2 px-4 rounded-lg cursor-pointer hover:bg-neutral-50/20 text-neutral-50 duration-300 ease-in-out"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
+                  {list.items.map((item, num) => {
+                    const IconComponent = sideIcon[item.icon];
+                    return (
+                      <Link
+                        key={num}
+                        href={
+                          item.path.toLowerCase().trim() === "dashboard"
+                            ? "/"
+                            : item.path
+                        }
+                        className="w-full py-2 px-3 rounded-lg cursor-pointer hover:bg-neutral-50/20 text-neutral-50 duration-300 ease-in-out flex items-center gap-2"
+                      >
+                        <IconComponent className="w-4 h-4" />
+                        {item.name}
+                      </Link>
+                    );
+                  })}
                 </span>
               </div>
             ))}
