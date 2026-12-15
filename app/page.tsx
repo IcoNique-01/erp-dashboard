@@ -33,7 +33,7 @@ export default function Home() {
                 <input
                   type="text"
                   placeholder="youremail@email.com"
-                  className="w-full px-4 py-2 rounded-xl outline-none fouc border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
+                  className="w-full px-4 py-2 rounded-xl outline-none border border-neutral-400 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500"
                 />
               </div>
               <div className="w-full flex flex-col gap-1">

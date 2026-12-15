@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import Navbar from "../Navbar";
+import MyDashboard from "./MyDashboard";
 
 export const metadata: Metadata = {
-  title: "Iconic ERP Dashboard",
-  description: "This is the ERP dashboard",
+  title: "Dashboard",
+  description: "Overview of sales, inventory, and customer activity.",
 };
 
 export default function page() {
   return (
-    <>
-      <div></div>
-      <Navbar title="dashboard" />
-    </>
+    <section className="flex flex-col space-y-3 w-full pb-2.5">
+      <div className=" sticky top-0">
+        <Navbar title="dashboard" />
+      </div>
+      <MyDashboard />
+    </section>
   );
 }
