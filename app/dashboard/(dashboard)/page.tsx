@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Overview of sales, inventory, and customer activity.",
 };
 
-export default function page() {
+export default function DashboardPage() {
   return (
     <section className="flex flex-col space-y-3 w-full pb-2.5">
       <div className=" sticky top-0">

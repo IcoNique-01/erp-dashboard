@@ -6,16 +6,14 @@ export default async function proxy(request: NextRequest) {
   const refresh_token = request.cookies.get("user_refresh_token")?.value;
 
   const clearCookies = () => {
-    request.cookies.delete("user_refresh_token");
-    return NextResponse.redirect(new URL("/", request.url));
+    const response = NextResponse.redirect(new URL("/", request.url));
+
+    response.cookies.delete("user_refresh_token");
+    return response;
   };
 
   if (!refresh_token) {
     return clearCookies();
-  }
-
-  if (pathname === "/dashboard" || pathname === "/dashboard/") {
-    return NextResponse.redirect(new URL("/dashboard", request.nextUrl));
   }
 
   return NextResponse.next();
