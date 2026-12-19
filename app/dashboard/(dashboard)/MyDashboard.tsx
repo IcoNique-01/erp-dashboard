@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from "react";
 import { ShoppingCart, User2, Wallet, Repeat2 } from "lucide-react";
 import AreaChartExample from "./AreaChart";
+import RealPieChart from "../PieChart";
 
 const sideIcon: Record<string, React.ComponentType<any>> = {
   ShoppingCart,
@@ -132,6 +133,12 @@ const MyDashboard = () => {
           <Suspense>
             <AreaChartExample />
           </Suspense>
+        </div>
+        <div className="rounded-2xl bg-white px-5 py-3 w-[40%] flex flex-col gap-3">
+          <h2 className="font-bold">Revenue Chart</h2>
+          <div className="w-full">
+            <RealPieChart />
+          </div>
         </div>
       </div>
     </section>
