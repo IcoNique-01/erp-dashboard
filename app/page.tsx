@@ -69,6 +69,7 @@ export default function Home() {
       }
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
+        setError(error.response.data.message);
         console.warn(error.response.data.message);
       }
     } finally {
@@ -105,13 +106,13 @@ export default function Home() {
                 </p>
               </div>
               {error && (
-                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-rose-700 bg-rose-50 border border-rose-200">
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-rose-700 bg-rose-50 border border-rose-200 w-full">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   {error}
                 </div>
               )}
               {success && (
-                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-emerald-700 bg-emerald-50 border border-emerald-200">
+                <div className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-emerald-700 bg-emerald-50 border border-emerald-200 w-full">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   {success}
                 </div>
@@ -122,7 +123,7 @@ export default function Home() {
                   <Mail className="w-4 h-4" /> Email
                 </label>
                 <input
-                  type="text"
+                  type="email"
                   placeholder="youremail@email.com"
                   name="email"
                   id="email"

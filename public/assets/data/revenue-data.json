@@ -28,5 +28,15 @@
     "month": "June",
     "revenue": 32550,
     "expenses": 11000
+  },
+  {
+    "month": "July",
+    "revenue": 62550,
+    "expenses": 31000
+  },
+  {
+    "month": "August",
+    "revenue": 51320,
+    "expenses": 2500
   }
 ]
