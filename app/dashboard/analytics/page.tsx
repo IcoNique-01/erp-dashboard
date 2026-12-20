@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "../Navbar";
+import AnalyticsPage from "./AnalyticsPage";
 
 export const metadata: Metadata = {
   title: "Analytics",
@@ -12,6 +13,7 @@ export default function page() {
       <div className=" sticky top-0">
         <Navbar title="analytics & report" />
       </div>
+      <AnalyticsPage />
     </section>
   );
 }
