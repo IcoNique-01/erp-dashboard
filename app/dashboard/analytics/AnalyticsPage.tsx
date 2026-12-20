@@ -46,7 +46,7 @@ const AnalyticsPage = () => {
             </div>
             <button
               onClick={() => set_revenue(!revenue)}
-              className="bg-blue-600/20 px-2.5 py-2 shadow rounded-lg cursor-pointer hover:bg-blue-400/20 hover:shadow-white hover:scale-95 ease-in-out duration-300 text-sm"
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 bg-blue-900 text-white shadow-sm`}
             >
               {revenue ? "Expenses" : "Revenue"}
             </button>
@@ -136,9 +136,9 @@ const AnalyticsPage = () => {
             </div>
             <button
               onClick={() => set_year(!last_year)}
-              className="bg-blue-600/20 px-2.5 py-2 shadow rounded-lg cursor-pointer hover:bg-blue-400/20 hover:shadow-white hover:scale-95 ease-in-out duration-300 text-sm"
+              className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900 bg-blue-900 text-white shadow-sm`}
             >
-              {revenue ? "Expenses" : "Revenue"}
+              {last_year ? "2025" : "2024"}
             </button>
           </div>{" "}
           <div className="w-full">
