@@ -9,7 +9,7 @@ const AnalyticsPage = () => {
     <section className="w-full space-y-3">
       <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Revenue Chart</h2>
+          <h2 className="font-bold">Revenue & expenses</h2>
           <div className="w-full">
             <SimpleBarChart
               chatData={revenueData2}
@@ -31,7 +31,7 @@ const AnalyticsPage = () => {
           </div>
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Quantity</h2>
+          <h2 className="font-bold">Quantity sold:</h2>
           <div className="w-full">
             <SimpleBarChart
               chatData={quantity}
@@ -67,11 +67,11 @@ const AnalyticsPage = () => {
       </div>
       <div className="w-full grid grid-cols-5 gap-4">
         <div className="rounded-2xl col-span-3 bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Revenue Chart</h2>
+          <h2 className="font-bold">Revenue trend: 2025 vs 2024</h2>
           <div className="w-full"></div>
         </div>
         <div className="rounded-2xl col-span-2 bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Quantity</h2>
+          <h2 className="font-bold">Sales by category</h2>
           <div className="w-full"></div>
         </div>
       </div>
