@@ -79,7 +79,7 @@ const MyDashboard = () => {
   };
 
   return (
-    <section className="w-full flex flex-col space-y-3">
+    <section className="w-full flex flex-col space-y-3 pr-4">
       <div className="rounded-2xl bg-white py-5 px-7 w-full flex items-center justify-between gap-4">
         <div className="flex flex-col gap-1.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-blue-500">

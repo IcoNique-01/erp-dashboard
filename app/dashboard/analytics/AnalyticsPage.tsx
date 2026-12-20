@@ -31,7 +31,7 @@ const AnalyticsPage = () => {
     ? LineDemo.reduce((sum, item) => sum + item.y2024, 0)
     : LineDemo.reduce((sum, item) => sum + item.y2025, 0);
   return (
-    <section className="w-full space-y-3">
+    <section className="w-full space-y-3 pr-4">
       <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
           <div className="w-full flex items-center justify-between">
@@ -149,13 +149,13 @@ const AnalyticsPage = () => {
                   type: "monotone",
                   stroke: "#2563eb",
                   dataKey: "y2025",
-                  strokeDasharray: "5 5",
+                  strokeDasharray: "",
                 },
                 {
                   type: "monotone",
                   stroke: "#f97316",
                   dataKey: "y2024",
-                  strokeDasharray: "",
+                  strokeDasharray: "8 8",
                 },
               ]}
             />
