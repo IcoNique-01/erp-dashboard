@@ -9,10 +9,26 @@ import {
   Legend,
 } from "recharts";
 import { RechartsDevtools } from "@recharts/devtools";
-import revenueData from "@/public/assets/data/revenue-data.json";
 import { Suspense } from "react";
 
-const SimpleBarChart = () => {
+interface chatDataProp {
+  month: string;
+  [key: string]: string | number;
+}
+
+interface BarConfig {
+  dataKey: string;
+  fill: string;
+}
+
+interface barProp {
+  chatData: chatDataProp[];
+  bar: BarConfig[];
+  start: number;
+  end: number;
+}
+
+const SimpleBarChart = ({ chatData, fill_1, fill_2, start, end }: barProp) => {
   return (
     <Suspense>
       <BarChart
@@ -23,7 +39,7 @@ const SimpleBarChart = () => {
           aspectRatio: 1.618,
         }}
         responsive
-        data={revenueData}
+        data={chatData.slice(start, end)}
         margin={{
           top: 0,
           right: 0,
@@ -36,8 +52,8 @@ const SimpleBarChart = () => {
         <YAxis />
         <Tooltip />
         <Legend />
-        <Bar dataKey="revenue" fill="#76518F" radius={[10, 10, 0, 0]} />
-        <Bar dataKey="expenses" fill="#A99AC5" radius={[10, 10, 0, 0]} />
+        <Bar dataKey="revenue" fill={fill_1} radius={[5, 5, 0, 0]} />
+        <Bar dataKey="expenses" fill={fill_2} radius={[5, 5, 0, 0]} />
         <RechartsDevtools />
       </BarChart>
     </Suspense>

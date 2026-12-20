@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Legend,
   Pie,
@@ -7,6 +9,7 @@ import {
   useRechartsTheme,
 } from "recharts";
 import { RechartsDevtools } from "@recharts/devtools";
+import { Suspense } from "react";
 
 // #region Sample data
 type NightingaleDatum = {
@@ -17,9 +20,9 @@ type NightingaleDatum = {
 };
 
 const data: Array<NightingaleDatum> = [
-  { name: "Enterprise", value: 278812.50, weight: 1, fill: "#0088FE" },
-  { name: "Retail", value: 223912.50, weight: 1, fill: "#00C49F" },
-  { name: "SME", value: 218412.50, weight: 1, fill: "#FFBB28" },
+  { name: "Enterprise", value: 278812.5, weight: 1, fill: "#0088FE" },
+  { name: "Retail", value: 223912.5, weight: 1, fill: "#00C49F" },
+  { name: "SME", value: 218412.5, weight: 1, fill: "#FFBB28" },
 ];
 
 // #endregion
@@ -61,23 +64,25 @@ export default function NightingaleChart({
   isAnimationActive?: boolean;
 }) {
   return (
-    <PieChart style={chartStyle} responsive>
-      <Pie
-        data={data}
-        dataKey="weight"
-        nameKey="name"
-        cx="50%"
-        cy="50%"
-        innerRadius="10%"
-        outerRadius={getOuterRadius}
-        startAngle={112.5}
-        endAngle={-247.5}
-        isAnimationActive={isAnimationActive}
-        stroke="none"
-      />
-      <Legend />
-      <Tooltip content={NightingaleTooltip} />
-      <RechartsDevtools />
-    </PieChart>
+    <Suspense>
+      <PieChart style={chartStyle} responsive>
+        <Pie
+          data={data}
+          dataKey="weight"
+          nameKey="name"
+          cx="50%"
+          cy="50%"
+          innerRadius="10%"
+          outerRadius={getOuterRadius}
+          startAngle={112.5}
+          endAngle={-247.5}
+          isAnimationActive={isAnimationActive}
+          stroke="none"
+        />
+        <Legend />
+        <Tooltip content={NightingaleTooltip} />
+        <RechartsDevtools />
+      </PieChart>
+    </Suspense>
   );
 }

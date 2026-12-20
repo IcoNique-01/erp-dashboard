@@ -1,0 +1,62 @@
+[
+  {
+    "month": "January",
+    "revenue": 51320,
+    "expenses": 2500
+  },
+  {
+    "month": "February",
+    "revenue": 62450,
+    "expenses": 4200
+  },
+  {
+    "month": "March",
+    "revenue": 58700,
+    "expenses": 3800
+  },
+  {
+    "month": "April",
+    "revenue": 71500,
+    "expenses": 5100
+  },
+  {
+    "month": "May",
+    "revenue": 68300,
+    "expenses": 4600
+  },
+  {
+    "month": "June",
+    "revenue": 79400,
+    "expenses": 6200
+  },
+  {
+    "month": "July",
+    "revenue": 85200,
+    "expenses": 5800
+  },
+  {
+    "month": "Aug.",
+    "revenue": 91350,
+    "expenses": 7100
+  },
+  {
+    "month": "Sept.",
+    "revenue": 76800,
+    "expenses": 5400
+  },
+  {
+    "month": "Oct.",
+    "revenue": 105600,
+    "expenses": 8200
+  },
+  {
+    "month": "Nov.",
+    "revenue": 112400,
+    "expenses": 9500
+  },
+  {
+    "month": "Dec.",
+    "revenue": 128750,
+    "expenses": 11200
+  }
+]
