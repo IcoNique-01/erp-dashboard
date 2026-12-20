@@ -6,12 +6,37 @@ import LineDemo from "@/public/assets/data/line-data.json";
 import LineChart from "../LineChart.";
 
 const AnalyticsPage = () => {
-  const currency = 2;
+  const formatMoney = (value: number, currency: boolean) => {
+    if (currency) {
+      return new Intl.NumberFormat("en-NG", {
+        style: "currency",
+        currency: "NGN",
+        maximumFractionDigits: 0,
+      }).format(value);
+    }
+
+    return new Intl.NumberFormat("en-NG").format(value);
+  };
+
+  const totalExpense = revenueData2.reduce(
+    (sum, item) => sum + item.expenses,
+    0,
+  );
+  const totalQuantity = quantity.reduce((sum, item) => sum + item.quantity, 0);
+  const totalOrder = order.reduce((sum, item) => sum + item.orders, 0);
   return (
     <section className="w-full space-y-3">
       <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Revenue & expenses</h2>
+          <div className="w-full flex flex-col gap-1">
+            <h2 className="font-bold">Revenue & expenses</h2>
+            <p className=" text-sm text-neutral-500">
+              Total expenses:{" "}
+              <span className="font-semibold text-neutral-900">
+                {formatMoney(totalExpense, true)}
+              </span>
+            </p>
+          </div>
           <div className="w-full">
             <SimpleBarChart
               chatData={revenueData2}
@@ -33,7 +58,15 @@ const AnalyticsPage = () => {
           </div>
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Quantity sold:</h2>
+          <div className="w-full flex flex-col gap-1">
+            <h2 className="font-bold">Quantity sold</h2>
+            <p className=" text-sm text-neutral-500">
+              Total quantity sold:{" "}
+              <span className="font-semibold text-neutral-900">
+                {formatMoney(totalQuantity, false)}
+              </span>
+            </p>
+          </div>
           <div className="w-full">
             <SimpleBarChart
               chatData={quantity}
@@ -50,7 +83,15 @@ const AnalyticsPage = () => {
           </div>
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Orders</h2>
+          <div className="w-full flex flex-col gap-1">
+            <h2 className="font-bold">Quantity sold</h2>
+            <p className=" text-sm text-neutral-500">
+              Total orders placed:{" "}
+              <span className="font-semibold text-neutral-900">
+                {formatMoney(totalOrder, false)}
+              </span>
+            </p>
+          </div>
           <div className="w-full">
             <SimpleBarChart
               chatData={order}
