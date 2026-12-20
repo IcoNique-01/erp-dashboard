@@ -9,6 +9,7 @@ import { useState } from "react";
 
 const AnalyticsPage = () => {
   const [revenue, set_revenue] = useState(false);
+  const [last_year, set_year] = useState(false);
   const formatMoney = (value: number, currency: boolean) => {
     if (currency) {
       return new Intl.NumberFormat("en-NG", {
@@ -26,6 +27,9 @@ const AnalyticsPage = () => {
     : revenueData2.reduce((sum, item) => sum + item.expenses, 0);
   const totalQuantity = quantity.reduce((sum, item) => sum + item.quantity, 0);
   const totalOrder = order.reduce((sum, item) => sum + item.orders, 0);
+  const totalYearly = last_year
+    ? LineDemo.reduce((sum, item) => sum + item.y2024, 0)
+    : LineDemo.reduce((sum, item) => sum + item.y2025, 0);
   return (
     <section className="w-full space-y-3">
       <div className="w-full grid grid-cols-3 gap-4">
@@ -120,7 +124,23 @@ const AnalyticsPage = () => {
       </div>
       <div className="w-full grid grid-cols-5 gap-4">
         <div className="rounded-2xl col-span-3 bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Revenue trend: 2025 vs 2024</h2>
+          <div className="w-full flex items-center justify-between">
+            <div className="w-fit flex flex-col gap-1">
+              <h2 className="font-bold">Revenue trend: 2024 vs 2025</h2>
+              <p className=" text-sm text-neutral-500">
+                {last_year ? "2024 revenue: " : "2025 revenue: "}
+                <span className="font-semibold text-neutral-900">
+                  {formatMoney(totalYearly, true)}
+                </span>
+              </p>
+            </div>
+            <button
+              onClick={() => set_year(!last_year)}
+              className="bg-blue-600/20 px-2.5 py-2 shadow rounded-lg cursor-pointer hover:bg-blue-400/20 hover:shadow-white hover:scale-95 ease-in-out duration-300 text-sm"
+            >
+              {revenue ? "Expenses" : "Revenue"}
+            </button>
+          </div>{" "}
           <div className="w-full">
             <LineChart
               dataDrop={LineDemo}
