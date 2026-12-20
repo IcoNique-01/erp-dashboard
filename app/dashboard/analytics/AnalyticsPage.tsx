@@ -1,11 +1,14 @@
+"use client";
 import SimpleBarChart from "../BarChart";
 import revenueData2 from "@/public/assets/data/revenue-data-2.json";
 import quantity from "@/public/assets/data/quantity-data.json";
 import order from "@/public/assets/data/order-data.json";
 import LineDemo from "@/public/assets/data/line-data.json";
 import LineChart from "../LineChart.";
+import { useState } from "react";
 
 const AnalyticsPage = () => {
+  const [revenue, set_revenue] = useState(false);
   const formatMoney = (value: number, currency: boolean) => {
     if (currency) {
       return new Intl.NumberFormat("en-NG", {
@@ -18,24 +21,31 @@ const AnalyticsPage = () => {
     return new Intl.NumberFormat("en-NG").format(value);
   };
 
-  const totalExpense = revenueData2.reduce(
-    (sum, item) => sum + item.expenses,
-    0,
-  );
+  const totalExpense = revenue
+    ? revenueData2.reduce((sum, item) => sum + item.revenue, 0)
+    : revenueData2.reduce((sum, item) => sum + item.expenses, 0);
   const totalQuantity = quantity.reduce((sum, item) => sum + item.quantity, 0);
   const totalOrder = order.reduce((sum, item) => sum + item.orders, 0);
   return (
     <section className="w-full space-y-3">
       <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <div className="w-full flex flex-col gap-1">
-            <h2 className="font-bold">Revenue & expenses</h2>
-            <p className=" text-sm text-neutral-500">
-              Total expenses:{" "}
-              <span className="font-semibold text-neutral-900">
-                {formatMoney(totalExpense, true)}
-              </span>
-            </p>
+          <div className="w-full flex items-center justify-between">
+            <div className="w-fit flex flex-col gap-1">
+              <h2 className="font-bold">Revenue & expenses</h2>
+              <p className=" text-sm text-neutral-500">
+                {revenue ? "Total revenue: " : "Total expenses: "}
+                <span className="font-semibold text-neutral-900">
+                  {formatMoney(totalExpense, true)}
+                </span>
+              </p>
+            </div>
+            <button
+              onClick={() => set_revenue(!revenue)}
+              className="bg-blue-600/20 px-2.5 py-2 shadow rounded-lg cursor-pointer hover:bg-blue-400/20 hover:shadow-white hover:scale-95 ease-in-out duration-300 text-sm"
+            >
+              {revenue ? "Expenses" : "Revenue"}
+            </button>
           </div>
           <div className="w-full">
             <SimpleBarChart

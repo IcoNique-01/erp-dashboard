@@ -9,7 +9,7 @@ interface NavbarProp {
 const Navbar = ({ title }: NavbarProp) => {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
   const [isMounted, setIsMounted] = useState(false);
-  const [status, setStatus] = useState(true);
+  const [status] = useState(true);
 
   useEffect(() => {
     setIsMounted(true);
