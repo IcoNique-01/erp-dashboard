@@ -1,0 +1,7 @@
+[
+  { "name": "Electronics", "value": 312400, "weight": 1, "fill": "#0088FE" },
+  { "name": "Home & Kitchen", "value": 198250, "weight": 1, "fill": "#00C49F" },
+  { "name": "Fashion", "value": 164800, "weight": 1, "fill": "#FFBB28" },
+  { "name": "Groceries", "value": 142320, "weight": 1, "fill": "#FF8042" },
+  { "name": "Office Supplies", "value": 123000, "weight": 1, "fill": "#8884D8" }
+]
