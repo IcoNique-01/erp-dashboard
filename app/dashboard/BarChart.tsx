@@ -8,7 +8,6 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
-import { RechartsDevtools } from "@recharts/devtools";
 import { Suspense } from "react";
 
 interface chatDataProp {

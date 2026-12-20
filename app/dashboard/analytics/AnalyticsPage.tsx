@@ -2,6 +2,8 @@ import SimpleBarChart from "../BarChart";
 import revenueData2 from "@/public/assets/data/revenue-data-2.json";
 import quantity from "@/public/assets/data/quantity-data.json";
 import order from "@/public/assets/data/order-data.json";
+import LineDemo from "@/public/assets/data/line-data.json";
+import LineChart from "../LineChart.";
 
 const AnalyticsPage = () => {
   const currency = 2;
@@ -68,7 +70,25 @@ const AnalyticsPage = () => {
       <div className="w-full grid grid-cols-5 gap-4">
         <div className="rounded-2xl col-span-3 bg-white px-5 py-3 flex flex-col gap-3">
           <h2 className="font-bold">Revenue trend: 2025 vs 2024</h2>
-          <div className="w-full"></div>
+          <div className="w-full">
+            <LineChart
+              dataDrop={LineDemo}
+              line={[
+                {
+                  type: "monotone",
+                  stroke: "#2563eb",
+                  dataKey: "y2025",
+                  strokeDasharray: "5 5",
+                },
+                {
+                  type: "monotone",
+                  stroke: "#f97316",
+                  dataKey: "y2024",
+                  strokeDasharray: "",
+                },
+              ]}
+            />
+          </div>
         </div>
         <div className="rounded-2xl col-span-2 bg-white px-5 py-3 flex flex-col gap-3">
           <h2 className="font-bold">Sales by category</h2>
