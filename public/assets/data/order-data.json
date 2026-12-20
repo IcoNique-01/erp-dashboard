@@ -1,0 +1,50 @@
+[
+  {
+    "month": "Jan",
+    "orders": 25
+  },
+  {
+    "month": "Feb",
+    "orders": 32
+  },
+  {
+    "month": "Mar",
+    "orders": 28
+  },
+  {
+    "month": "Apr",
+    "orders": 38
+  },
+  {
+    "month": "May",
+    "orders": 35
+  },
+  {
+    "month": "Jun",
+    "orders": 42
+  },
+  {
+    "month": "Jul",
+    "orders": 48
+  },
+  {
+    "month": "Aug",
+    "orders": 45
+  },
+  {
+    "month": "Sept",
+    "orders": 39
+  },
+  {
+    "month": "Oct",
+    "orders": 55
+  },
+  {
+    "month": "Nov",
+    "orders": 62
+  },
+  {
+    "month": "Dec",
+    "orders": 56
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "month": "Jan",
+    "quantity": 65
+  },
+  {
+    "month": "Feb",
+    "quantity": 82
+  },
+  {
+    "month": "Mar",
+    "quantity": 74
+  },
+  {
+    "month": "Apr",
+    "quantity": 96
+  },
+  {
+    "month": "May",
+    "quantity": 88
+  },
+  {
+    "month": "Jun",
+    "quantity": 105
+  },
+  {
+    "month": "Jul",
+    "quantity": 112
+  },
+  {
+    "month": "Aug",
+    "quantity": 125
+  },
+  {
+    "month": "Sept",
+    "quantity": 98
+  },
+  {
+    "month": "Oct",
+    "quantity": 135
+  },
+  {
+    "month": "Nov",
+    "quantity": 145
+  },
+  {
+    "month": "Dec",
+    "quantity": 140
+  }
+]
