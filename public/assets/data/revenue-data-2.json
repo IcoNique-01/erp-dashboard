@@ -27,36 +27,36 @@
   {
     "month": "June",
     "revenue": 79400,
-    "expenses": 6200
+    "expenses": 75200
   },
   {
     "month": "July",
     "revenue": 85200,
-    "expenses": 5800
+    "expenses": 80800
   },
   {
     "month": "Aug.",
     "revenue": 91350,
-    "expenses": 7100
+    "expenses": 100100
   },
   {
     "month": "Sept.",
     "revenue": 76800,
-    "expenses": 5400
+    "expenses": 50400
   },
   {
     "month": "Oct.",
-    "revenue": 105600,
-    "expenses": 8200
+    "revenue": 96600,
+    "expenses": 85200
   },
   {
     "month": "Nov.",
-    "revenue": 112400,
-    "expenses": 9500
+    "revenue": 80400,
+    "expenses": 100000
   },
   {
     "month": "Dec.",
-    "revenue": 128750,
-    "expenses": 11200
+    "revenue": 118750,
+    "expenses": 90000
   }
 ]
