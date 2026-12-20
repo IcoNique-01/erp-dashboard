@@ -4,9 +4,9 @@ import quantity from "@/public/assets/data/quantity-data.json";
 import order from "@/public/assets/data/order-data.json";
 
 const AnalyticsPage = () => {
-    const currency = 2
+  const currency = 2;
   return (
-    <div className="w-full">
+    <section className="w-full space-y-3">
       <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
           <h2 className="font-bold">Revenue Chart</h2>
@@ -65,7 +65,17 @@ const AnalyticsPage = () => {
           </div>
         </div>
       </div>
-    </div>
+      <div className="w-full grid grid-cols-5 gap-4">
+        <div className="rounded-2xl col-span-3 bg-white px-5 py-3 flex flex-col gap-3">
+          <h2 className="font-bold">Revenue Chart</h2>
+          <div className="w-full"></div>
+        </div>
+        <div className="rounded-2xl col-span-2 bg-white px-5 py-3 flex flex-col gap-3">
+          <h2 className="font-bold">Quantity</h2>
+          <div className="w-full"></div>
+        </div>
+      </div>
+    </section>
   );
 };
 
