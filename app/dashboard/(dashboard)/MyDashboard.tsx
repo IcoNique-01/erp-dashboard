@@ -2,7 +2,7 @@
 
 import { useEffect, useState, Suspense } from "react";
 import { ShoppingCart, User2, Wallet, Repeat2 } from "lucide-react";
-import AreaChartExample from "./AreaChart";
+import AreaChartExample from "../AreaChart";
 import RealPieChart from "../PieChart";
 
 const sideIcon: Record<string, React.ComponentType<any>> = {

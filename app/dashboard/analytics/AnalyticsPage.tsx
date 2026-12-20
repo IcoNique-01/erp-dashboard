@@ -1,4 +1,4 @@
-import SimpleBarChart from "./BarChart";
+import SimpleBarChart from "../BarChart";
 import revenueData2 from "@/public/assets/data/revenue-data-2.json";
 import quantity from "@/public/assets/data/quantity-data.json";
 import order from "@/public/assets/data/order-data.json";
