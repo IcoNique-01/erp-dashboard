@@ -12,13 +12,20 @@ import { RechartsDevtools } from "@recharts/devtools";
 import { Suspense } from "react";
 
 interface chatDataProp {
-  month: string;
   [key: string]: string | number;
+}
+
+interface radiusProp {
+  tl: number;
+  tr: number;
+  br: number;
+  bl: number;
 }
 
 interface BarConfig {
   dataKey: string;
   fill: string;
+  radi: radiusProp;
 }
 
 interface barProp {
@@ -28,7 +35,7 @@ interface barProp {
   end: number;
 }
 
-const SimpleBarChart = ({ chatData, fill_1, fill_2, start, end }: barProp) => {
+const SimpleBarChart = ({ chatData, bar, start, end }: barProp) => {
   return (
     <Suspense>
       <BarChart
@@ -49,12 +56,17 @@ const SimpleBarChart = ({ chatData, fill_1, fill_2, start, end }: barProp) => {
       >
         <CartesianGrid />
         <XAxis dataKey="month" />
-        <YAxis />
+        {/* <YAxis /> */}
         <Tooltip />
         <Legend />
-        <Bar dataKey="revenue" fill={fill_1} radius={[5, 5, 0, 0]} />
-        <Bar dataKey="expenses" fill={fill_2} radius={[5, 5, 0, 0]} />
-        <RechartsDevtools />
+        {bar.map((bars, i) => (
+          <Bar
+            key={i}
+            dataKey={bars.dataKey}
+            fill={bars.fill}
+            radius={[bars.radi.tl, bars.radi.tr, bars.radi.br, bars.radi.bl]}
+          />
+        ))}
       </BarChart>
     </Suspense>
   );

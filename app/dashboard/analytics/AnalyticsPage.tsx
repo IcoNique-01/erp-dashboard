@@ -1,25 +1,68 @@
 import SimpleBarChart from "./BarChart";
 import revenueData2 from "@/public/assets/data/revenue-data-2.json";
+import quantity from "@/public/assets/data/quantity-data.json";
+import order from "@/public/assets/data/order-data.json";
 
 const AnalyticsPage = () => {
+    const currency = 2
   return (
     <div className="w-full">
-      <div className="w-full grid grid-cols-2 gap-4">
+      <div className="w-full grid grid-cols-3 gap-4">
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
           <h2 className="font-bold">Revenue Chart</h2>
           <div className="w-full">
             <SimpleBarChart
               chatData={revenueData2}
-              fill_1="#76518F"
-              fill_2="#A99AC5"
+              bar={[
+                {
+                  dataKey: "revenue",
+                  fill: "#bb4d00",
+                  radi: { tl: 5, tr: 5, br: 0, bl: 0 },
+                },
+                {
+                  dataKey: "expenses",
+                  fill: "#ffd230",
+                  radi: { tl: 5, tr: 5, br: 0, bl: 0 },
+                },
+              ]}
               start={6}
               end={12}
             />
           </div>
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
-          <h2 className="font-bold">Revenue Chart</h2>
-          <div className="w-full">{/* <SimpleBarChart /> */}</div>
+          <h2 className="font-bold">Quantity</h2>
+          <div className="w-full">
+            <SimpleBarChart
+              chatData={quantity}
+              bar={[
+                {
+                  dataKey: "quantity",
+                  fill: "#06B6D4",
+                  radi: { tl: 10, tr: 10, br: 0, bl: 0 },
+                },
+              ]}
+              start={0}
+              end={12}
+            />
+          </div>
+        </div>
+        <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
+          <h2 className="font-bold">Orders</h2>
+          <div className="w-full">
+            <SimpleBarChart
+              chatData={order}
+              bar={[
+                {
+                  dataKey: "orders",
+                  fill: "#14B8A6",
+                  radi: { tl: 15, tr: 15, br: 0, bl: 0 },
+                },
+              ]}
+              start={4}
+              end={12}
+            />
+          </div>
         </div>
       </div>
     </div>
