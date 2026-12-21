@@ -57,7 +57,7 @@ const SimpleBarChart = ({ chatData, bar, start, end }: barProp) => {
         <XAxis dataKey="month" />
         {/* <YAxis /> */}
         <Tooltip />
-        <Legend />
+        <Legend iconType="line" />
         {bar.map((bars, i) => (
           <Bar
             key={i}

@@ -9,7 +9,7 @@ import {
   useRechartsTheme,
 } from "recharts";
 import { RechartsDevtools } from "@recharts/devtools";
-import { Suspense } from "react";
+import { CSSProperties, Suspense } from "react";
 
 // #region Sample data
 type NightingaleDatum = {
@@ -79,7 +79,7 @@ export default function NightingaleChart({
           isAnimationActive={isAnimationActive}
           stroke="none"
         />
-        <Legend />
+        <Legend iconType="line" />
         <Tooltip content={NightingaleTooltip} />
         <RechartsDevtools />
       </PieChart>
