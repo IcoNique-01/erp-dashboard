@@ -1,20 +1,28 @@
 import { Legend, Pie, PieChart, Tooltip } from "recharts";
-import { RechartsDevtools } from "@recharts/devtools";
+import { Suspense } from "react";
 
-// #region Sample data
-const data = [
-  { name: "Group A", value: 400 },
-  { name: "Group B", value: 300 },
-  { name: "Group C", value: 300 },
-  { name: "Group D", value: 200 },
-];
+interface chartDataProp {
+  [key: string]: string | number;
+}
 
-// #endregion
-export default function PieChartWithPaddingAngle({
+interface pieConfig {
+  innerRadius: string;
+  outerRadius: string;
+  cornerRadius: string;
+  paddingAngle: number;
+  dataKey: string;
+}
+interface pieChartProp {
+  dataDrop: chartDataProp[];
+  pie: pieConfig;
+  isAnimationActive: boolean;
+}
+
+export default function PieChart2({
+  dataDrop,
+  pie,
   isAnimationActive = true,
-}: {
-  isAnimationActive?: boolean;
-}) {
+}: pieChartProp) {
   return (
     <PieChart
       style={{
@@ -26,19 +34,25 @@ export default function PieChartWithPaddingAngle({
       responsive
     >
       <Pie
-        data={data}
+        data={dataDrop}
+        innerRadius={pie.innerRadius}
+        outerRadius={pie.outerRadius}
+        cornerRadius={pie.cornerRadius}
+        paddingAngle={pie.paddingAngle}
+        dataKey={pie.dataKey}
+        isAnimationActive={isAnimationActive}
+      />
+      {/* <Pie
+        data={dataDrop}
         innerRadius="80%"
         outerRadius="100%"
-        // Corner radius is the rounded edge of each pie slice
         cornerRadius="50%"
-        // padding angle is the gap between each pie slice
         paddingAngle={5}
         dataKey="value"
         isAnimationActive={isAnimationActive}
-      />
+      /> */}
       <Tooltip />
       <Legend />
-      <RechartsDevtools />
     </PieChart>
   );
 }

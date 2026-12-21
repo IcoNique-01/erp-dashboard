@@ -5,7 +5,9 @@ import quantity from "@/public/assets/data/quantity-data.json";
 import order from "@/public/assets/data/order-data.json";
 import LineDemo from "@/public/assets/data/line-data.json";
 import LineChart from "../LineChart.";
-import { useState } from "react";
+import sales from "@/public/assets/data/sales_category.json";
+import PieChart2 from "../PieChart2";
+import { useState, Suspense } from "react";
 
 const AnalyticsPage = () => {
   const [revenue, set_revenue] = useState(false);
@@ -163,7 +165,21 @@ const AnalyticsPage = () => {
         </div>
         <div className="rounded-2xl col-span-2 bg-white px-5 py-3 flex flex-col gap-3">
           <h2 className="font-bold">Sales by category</h2>
-          <div className="w-full"></div>
+          <div className="w-full">
+            <Suspense>
+              <PieChart2
+                dataDrop={sales}
+                pie={{
+                  innerRadius: "80%",
+                  cornerRadius: "80%",
+                  outerRadius: "100%",
+                  paddingAngle: 5,
+                  dataKey: "value",
+                }}
+                isAnimationActive={true}
+              />
+            </Suspense>
+          </div>
         </div>
       </div>
     </section>
