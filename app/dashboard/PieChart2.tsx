@@ -52,7 +52,7 @@ export default function PieChart2({
         isAnimationActive={isAnimationActive}
       /> */}
       <Tooltip />
-      <Legend />
+      <Legend iconType="line" />
     </PieChart>
   );
 }

@@ -182,6 +182,9 @@ const AnalyticsPage = () => {
           </div>
         </div>
       </div>
+      <div className="w-full rounded-2xl bg-white px-5 py-3">
+        <h2 className="font-bold">Monthly Summary</h2>
+      </div>
     </section>
   );
 };

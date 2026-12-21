@@ -4,6 +4,7 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  Legend,
   Tooltip,
   XAxis,
   YAxis,
@@ -27,6 +28,7 @@ const AreaChartExample = () => (
     <YAxis />
 
     <Tooltip />
+    <Legend />
 
     <Area
       type="monotone"
