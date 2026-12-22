@@ -2,21 +2,11 @@
 
 import axios from "axios";
 import { EyeIcon, EyeOff } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ClipLoader } from "react-spinners";
-
-interface userLogs {
-  first_name: string;
-  last_name: string;
-  email: string;
-  state_of_origin: string;
-  phone_number: string;
-  d_o_b: string;
-}
+import { useAuth } from "@/lib/AuthContext";
 
 const SettingPage = () => {
-  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [confirmPassword, setConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -29,10 +19,10 @@ const SettingPage = () => {
     phone_number: "",
     d_o_b: "",
   });
-  const [userDets, setUserDets] = useState<userLogs[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState("");
+  const { access_token, setAccessToken } = useAuth();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -44,31 +34,44 @@ const SettingPage = () => {
 
   const doPasswordMatch = formData.password === formData.confirm_password;
 
-  const isRefreshing = useRef(false);
-
   const submitForm = async (e: React.SyntheticEvent) => {
     e.preventDefault();
     setSuccess("");
     setError("");
-    setIsLoading(true);
+
+    if (
+      formData.first_name.trim() === "" ||
+      formData.last_name.trim() === "" ||
+      formData.email.trim() === "" ||
+      formData.state_of_origin.trim() === "" ||
+      formData.phone_number.trim() === "" ||
+      formData.d_o_b.trim() === ""
+    ) {
+      setError("Fill all required (*) field");
+      return;
+    }
 
     if (!doPasswordMatch) {
       setError("Passwords do not match");
-      setIsLoading(false);
       return;
     }
+
+    setIsLoading(true);
 
     try {
       const response = await axios.post(`/api/update-record`, formData, {
         headers: {
           Accept: "application/json",
-          //   Authorization: `Bearer ${access_token}`,
+          Authorization: `Bearer ${access_token}`,
         },
       });
 
       const drop = response.data;
 
       if (drop.success) {
+        if (drop.access_token) {
+          setAccessToken(drop.access_token);
+        }
         localStorage.removeItem("first_name");
         localStorage.removeItem("last_name");
 
@@ -290,7 +293,7 @@ const SettingPage = () => {
                 type="date"
                 name="d_o_b"
                 id="d_o_b"
-                  className="w-full border-2 bg-neutral-100 border-neutral-500/0 px-4 py-2 rounded-full focus:border-blue-500 focus:border focus-within:ring-2 focus-within:ring-blue-500/20 outline-none duration-200 ease-in-out"
+                className="w-full border-2 bg-neutral-100 border-neutral-500/0 px-4 py-2 rounded-full focus:border-blue-500 focus:border focus-within:ring-2 focus-within:ring-blue-500/20 outline-none duration-200 ease-in-out"
                 value={formData.d_o_b}
                 onChange={handleChange}
                 required
