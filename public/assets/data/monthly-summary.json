@@ -1,0 +1,98 @@
+[
+  {
+    "month": "January",
+    "revenue": 24000,
+    "expenses": 16000,
+    "profit": 8000,
+    "quantitySold": 82,
+    "orders": 33
+  },
+  {
+    "month": "February",
+    "revenue": 26000,
+    "expenses": 17500,
+    "profit": 8500,
+    "quantitySold": 88,
+    "orders": 35
+  },
+  {
+    "month": "March",
+    "revenue": 22000,
+    "expenses": 15500,
+    "profit": 6500,
+    "quantitySold": 91,
+    "orders": 36
+  },
+  {
+    "month": "April",
+    "revenue": 29000,
+    "expenses": 19000,
+    "profit": 10000,
+    "quantitySold": 95,
+    "orders": 38
+  },
+  {
+    "month": "May",
+    "revenue": 25000,
+    "expenses": 18000,
+    "profit": 7000,
+    "quantitySold": 97,
+    "orders": 39
+  },
+  {
+    "month": "June",
+    "revenue": 27000,
+    "expenses": 19500,
+    "profit": 7500,
+    "quantitySold": 102,
+    "orders": 40
+  },
+  {
+    "month": "July",
+    "revenue": 24000,
+    "expenses": 18500,
+    "profit": 5500,
+    "quantitySold": 99,
+    "orders": 39
+  },
+  {
+    "month": "August",
+    "revenue": 33000,
+    "expenses": 21000,
+    "profit": 12000,
+    "quantitySold": 110,
+    "orders": 43
+  },
+  {
+    "month": "September",
+    "revenue": 29000,
+    "expenses": 22000,
+    "profit": 7000,
+    "quantitySold": 112,
+    "orders": 44
+  },
+  {
+    "month": "October",
+    "revenue": 28000,
+    "expenses": 21500,
+    "profit": 6500,
+    "quantitySold": 115,
+    "orders": 45
+  },
+  {
+    "month": "November",
+    "revenue": 31000,
+    "expenses": 23500,
+    "profit": 7500,
+    "quantitySold": 128,
+    "orders": 54
+  },
+  {
+    "month": "December",
+    "revenue": 51600,
+    "expenses": 30000,
+    "profit": 21600,
+    "quantitySold": 146,
+    "orders": 59
+  }
+]
