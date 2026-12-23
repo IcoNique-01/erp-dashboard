@@ -7,6 +7,7 @@ import LineDemo from "@/public/assets/data/line-data.json";
 import LineChart from "../LineChart.";
 import sales from "@/public/assets/data/sales_category.json";
 import PieChart2 from "../PieChart2";
+import monthlySum from "@/public/assets/data/monthly-summary.json"
 import { useState, Suspense } from "react";
 
 const AnalyticsPage = () => {
@@ -184,6 +185,7 @@ const AnalyticsPage = () => {
       </div>
       <div className="w-full rounded-2xl bg-white px-5 py-3">
         <h2 className="font-bold">Monthly Summary</h2>
+        <table></table>
       </div>
     </section>
   );
