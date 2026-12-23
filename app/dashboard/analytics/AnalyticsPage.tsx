@@ -1,4 +1,5 @@
 "use client";
+
 import SimpleBarChart from "../BarChart";
 import revenueData2 from "@/public/assets/data/revenue-data-2.json";
 import quantity from "@/public/assets/data/quantity-data.json";
@@ -7,7 +8,7 @@ import LineDemo from "@/public/assets/data/line-data.json";
 import LineChart from "../LineChart.";
 import sales from "@/public/assets/data/sales_category.json";
 import PieChart2 from "../PieChart2";
-import monthlySum from "@/public/assets/data/monthly-summary.json"
+import monthlySum from "@/public/assets/data/monthly-summary.json";
 import { useState, Suspense } from "react";
 
 const AnalyticsPage = () => {
@@ -26,8 +27,8 @@ const AnalyticsPage = () => {
   };
 
   const totalExpense = revenue
-    ? revenueData2.reduce((sum, item) => sum + item.revenue, 0)
-    : revenueData2.reduce((sum, item) => sum + item.expenses, 0);
+    ? revenueData2.slice(6, 12).reduce((sum, item) => sum + item.revenue, 0)
+    : revenueData2.slice(6, 12).reduce((sum, item) => sum + item.expenses, 0);
   const totalQuantity = quantity.reduce((sum, item) => sum + item.quantity, 0);
   const totalOrder = order.reduce((sum, item) => sum + item.orders, 0);
   const totalYearly = last_year
@@ -101,7 +102,7 @@ const AnalyticsPage = () => {
         </div>
         <div className="rounded-2xl bg-white px-5 py-3 flex flex-col gap-3">
           <div className="w-full flex flex-col gap-1">
-            <h2 className="font-bold">Quantity sold</h2>
+            <h2 className="font-bold">Orders placed</h2>
             <p className=" text-sm text-neutral-500">
               Total orders placed:{" "}
               <span className="font-semibold text-neutral-900">
@@ -183,9 +184,50 @@ const AnalyticsPage = () => {
           </div>
         </div>
       </div>
-      <div className="w-full rounded-2xl bg-white px-5 py-3">
-        <h2 className="font-bold">Monthly Summary</h2>
-        <table></table>
+      <div className="w-full rounded-2xl bg-white py-3">
+        <h2 className="font-bold mb-3 px-5">
+          Monthly summary for{" "}
+          {new Date().toLocaleDateString("en-US", { year: "numeric" })}
+        </h2>
+        <table className="w-full">
+          <thead className="bg-neutral-100">
+            <tr className="border-y border-neutral-300/50">
+              <th className="py-1.5 pl-5 w-[22.5%] text-left">Month</th>
+              <th className="p-1.5 w-[8%] text-right">Qty</th>
+              <th className="p-1.5 w-[12%] text-right">Orders</th>
+              <th className="p-1.5 w-[20%] text-right">Expenses</th>
+              <th className="p-1.5 w-[20%] text-right">Revenue</th>
+              <th className="py-1.5 pr-5 w-[17.5%] text-right">Profit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {monthlySum.map((item, i) => (
+              <tr
+                key={item.month || i}
+                className="transition-colors duration-150 hover:bg-slate-50"
+              >
+                <td className="whitespace-nowrap pl-5 py-3.5 font-medium text-neutral-900">
+                  {item.month}
+                </td>
+                <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                  {formatMoney(item.quantitySold, false)}
+                </td>
+                <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                  {formatMoney(item.orders, false)}
+                </td>
+                <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                  {formatMoney(item.expenses, true)}
+                </td>
+                <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                  {formatMoney(item.revenue, true)}
+                </td>
+                <td className="whitespace-nowrap pr-5 py-3.5 text-right font-semibold tabular-nums text-emerald-600">
+                  {formatMoney(item.profit, true)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );
