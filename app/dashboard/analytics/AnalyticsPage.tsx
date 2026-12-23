@@ -9,9 +9,10 @@ import LineChart from "../LineChart.";
 import sales from "@/public/assets/data/sales_category.json";
 import PieChart2 from "../PieChart2";
 import monthlySum from "@/public/assets/data/monthly-summary.json";
-import { useState, Suspense } from "react";
+import { useState, Suspense, startTransition, useEffect } from "react";
 
 const AnalyticsPage = () => {
+  const [year, set_current_year] = useState<number | null>(null);
   const [revenue, set_revenue] = useState(false);
   const [last_year, set_year] = useState(false);
   const formatMoney = (value: number, currency: boolean) => {
@@ -34,6 +35,13 @@ const AnalyticsPage = () => {
   const totalYearly = last_year
     ? LineDemo.reduce((sum, item) => sum + item.y2024, 0)
     : LineDemo.reduce((sum, item) => sum + item.y2025, 0);
+
+  useEffect(() => {
+    startTransition(() => {
+      set_current_year(new Date().getFullYear());
+    });
+  }, []);
+
   return (
     <section className="w-full space-y-3 pr-4">
       <div className="w-full grid grid-cols-3 gap-4">
@@ -190,8 +198,7 @@ const AnalyticsPage = () => {
       </div>
       <div className="w-full rounded-2xl bg-white py-3">
         <h2 className="font-bold mb-3 px-5">
-          Monthly summary for{" "}
-          {new Date().toLocaleDateString("en-US", { year: "numeric" })}
+          Monthly summary for {year ? `${year}` : ""}
         </h2>
         <table className="w-full">
           <thead className="bg-neutral-100">
