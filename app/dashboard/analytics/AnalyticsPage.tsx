@@ -230,6 +230,41 @@ const AnalyticsPage = () => {
                 </td>
               </tr>
             ))}
+            <tr className="transition-colors duration-150 hover:bg-slate-50 font-bold">
+              <td className="whitespace-nowrap pl-5 py-3.5 text-neutral-900">
+                Total
+              </td>
+              <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                {formatMoney(
+                  monthlySum.reduce((sum, item) => sum + item.quantitySold, 0),
+                  false,
+                )}
+              </td>
+              <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                {formatMoney(
+                  monthlySum.reduce((sum, item) => sum + item.orders, 0),
+                  false,
+                )}
+              </td>
+              <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                {formatMoney(
+                  monthlySum.reduce((sum, item) => sum + item.expenses, 0),
+                  true,
+                )}
+              </td>
+              <td className="whitespace-nowrap px-1.5 py-3.5 text-right tabular-nums text-neutral-600">
+                {formatMoney(
+                  monthlySum.reduce((sum, item) => sum + item.revenue, 0),
+                  true,
+                )}
+              </td>
+              <td className="whitespace-nowrap pr-5 py-3.5 text-right tabular-nums text-emerald-600">
+                {formatMoney(
+                  monthlySum.reduce((sum, item) => sum + item.profit, 0),
+                  true,
+                )}
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>

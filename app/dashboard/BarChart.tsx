@@ -55,7 +55,12 @@ const SimpleBarChart = ({ chatData, bar, start, end, interval }: barProp) => {
         }}
       >
         <CartesianGrid />
-        <XAxis dataKey="month" interval={interval} />
+        <XAxis
+          dataKey="month"
+          interval={interval}
+          tick={{ fontSize: 14 }}
+          tickMargin={6}
+        />
         {/* <YAxis /> */}
         <Tooltip />
         <Legend iconType="square" />

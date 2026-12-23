@@ -55,7 +55,11 @@ export default function LineChart({ dataDrop, line, interval }: graphProp) {
         }}
       >
         <CartesianGrid />
-        <Typed.XAxis dataKey="month" interval={interval} />
+        <Typed.XAxis
+          dataKey="month"
+          interval={interval}
+          padding={{right: 15 }}
+        />
         <Typed.YAxis width="auto" />
         <Tooltip />
         <Legend />
