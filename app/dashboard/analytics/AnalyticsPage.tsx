@@ -72,6 +72,7 @@ const AnalyticsPage = () => {
               ]}
               start={6}
               end={12}
+              interval={0}
             />
           </div>
         </div>
@@ -97,6 +98,7 @@ const AnalyticsPage = () => {
               ]}
               start={0}
               end={12}
+              interval={1}
             />
           </div>
         </div>
@@ -122,6 +124,7 @@ const AnalyticsPage = () => {
               ]}
               start={4}
               end={12}
+              interval={0}
             />
           </div>
         </div>
@@ -144,7 +147,7 @@ const AnalyticsPage = () => {
             >
               {last_year ? "2025" : "2024"}
             </button>
-          </div>{" "}
+          </div>
           <div className="w-full">
             <LineChart
               dataDrop={LineDemo}
@@ -162,6 +165,7 @@ const AnalyticsPage = () => {
                   strokeDasharray: "8 8",
                 },
               ]}
+              interval={0}
             />
           </div>
         </div>

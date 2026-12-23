@@ -25,6 +25,7 @@ interface lineConfig {
 interface graphProp {
   dataDrop: chatDataProp[];
   line: lineConfig[];
+  interval: number;
 }
 
 const Typed = createHorizontalChart<chatDataProp, string, number>()({
@@ -34,7 +35,7 @@ const Typed = createHorizontalChart<chatDataProp, string, number>()({
   Line,
 });
 
-export default function LineChart({ dataDrop, line }: graphProp) {
+export default function LineChart({ dataDrop, line, interval }: graphProp) {
   return (
     <Suspense>
       <Typed.LineChart
@@ -54,7 +55,7 @@ export default function LineChart({ dataDrop, line }: graphProp) {
         }}
       >
         <CartesianGrid />
-        <Typed.XAxis dataKey="month" />
+        <Typed.XAxis dataKey="month" interval={interval} />
         <Typed.YAxis width="auto" />
         <Tooltip />
         <Legend />
