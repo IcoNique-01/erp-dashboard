@@ -32,9 +32,10 @@ interface barProp {
   bar: BarConfig[];
   start: number;
   end: number;
+  interval: number;
 }
 
-const SimpleBarChart = ({ chatData, bar, start, end }: barProp) => {
+const SimpleBarChart = ({ chatData, bar, start, end, interval }: barProp) => {
   return (
     <Suspense>
       <BarChart
@@ -54,10 +55,15 @@ const SimpleBarChart = ({ chatData, bar, start, end }: barProp) => {
         }}
       >
         <CartesianGrid />
-        <XAxis dataKey="month" />
+        <XAxis
+          dataKey="month"
+          interval={interval}
+          tick={{ fontSize: 14 }}
+          tickMargin={6}
+        />
         {/* <YAxis /> */}
         <Tooltip />
-        <Legend iconType="line" />
+        <Legend iconType="square" />
         {bar.map((bars, i) => (
           <Bar
             key={i}

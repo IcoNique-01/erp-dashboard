@@ -1,21 +1,21 @@
 [
   {
-    "month": "January",
+    "month": "Jan",
     "revenue": 51320,
     "expenses": 2500
   },
   {
-    "month": "February",
+    "month": "Feb",
     "revenue": 62450,
     "expenses": 4200
   },
   {
-    "month": "March",
+    "month": "Mar",
     "revenue": 58700,
     "expenses": 3800
   },
   {
-    "month": "April",
+    "month": "Apr",
     "revenue": 71500,
     "expenses": 5100
   },
@@ -25,12 +25,12 @@
     "expenses": 4600
   },
   {
-    "month": "June",
+    "month": "Jun",
     "revenue": 79400,
     "expenses": 75200
   },
   {
-    "month": "July",
+    "month": "Jul",
     "revenue": 85200,
     "expenses": 80800
   },
@@ -40,22 +40,22 @@
     "expenses": 100100
   },
   {
-    "month": "Sept.",
+    "month": "Sept",
     "revenue": 76800,
     "expenses": 50400
   },
   {
-    "month": "Oct.",
+    "month": "Oct",
     "revenue": 96600,
     "expenses": 85200
   },
   {
-    "month": "Nov.",
+    "month": "Nov",
     "revenue": 80400,
     "expenses": 100000
   },
   {
-    "month": "Dec.",
+    "month": "Dec",
     "revenue": 118750,
     "expenses": 90000
   }
