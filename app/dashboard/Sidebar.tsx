@@ -1,3 +1,6 @@
+"use client";
+
+import LogoutFunc from "../logout";
 import {
   LayoutDashboard,
   BarChart3,
@@ -5,6 +8,7 @@ import {
   User2,
   Package,
   Settings,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -109,6 +113,12 @@ const Sidebar = () => {
           </span>
         </div>
       ))}
+      <button
+        onClick={LogoutFunc}
+        className="w-full py-2 px-3 rounded-lg cursor-pointer hover:bg-rose-400/20 text-neutral-50 hover:text-rose-400 duration-300 ease-in-out flex items-center gap-2"
+      >
+        <LogOut className="w-4 h-4" /> Log out
+      </button>
     </div>
   );
 };
